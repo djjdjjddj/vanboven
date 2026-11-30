@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VANBOVEN | Drone fotografie, video &amp; landscanning</title>
+  <meta name="description" content="Luchtfotografie, promotievideo's, bedrijfsopnames en gewasscanning met drones in West-Brabant. Bekijk het portfolio en vraag een vrijblijvende offerte aan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body>
+
+  <!-- Herbruikbare drone (bovenaanzicht) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="drone" viewBox="-60 -60 120 120">
+        <g stroke="currentColor" stroke-width="5" stroke-linecap="round">
+          <line x1="-12" y1="-12" x2="-36" y2="-36" /><line x1="12" y1="-12" x2="36" y2="-36" />
+          <line x1="-12" y1="12" x2="-36" y2="36" /><line x1="12" y1="12" x2="36" y2="36" />
+        </g>
+        <g class="rotor"><circle cx="-36" cy="-36" r="17" /></g>
+        <g class="rotor"><circle cx="36" cy="-36" r="17" /></g>
+        <g class="rotor"><circle cx="-36" cy="36" r="17" /></g>
+        <g class="rotor"><circle cx="36" cy="36" r="17" /></g>
+        <rect x="-15" y="-19" width="30" height="38" rx="9" fill="currentColor" />
+        <circle cx="0" cy="12" r="5" fill="#0d1a14" /><circle cx="0" cy="12" r="2.4" fill="#d8b77e" />
+        <circle cx="0" cy="-12" r="2" fill="#4fd08a" class="led" />
+      </symbol>
+      <filter id="ironbow" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values=".33 .33 .33 0 0  .33 .33 .33 0 0  .33 .33 .33 0 0  0 0 0 1 0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0 .2 .55 .85 .98 1 1" />
+          <feFuncG type="table" tableValues="0 0 0 .2 .55 .85 1" />
+          <feFuncB type="table" tableValues=".05 .45 .55 .25 0 .1 .85" />
+        </feComponentTransfer>
+      </filter>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="logo" aria-label="Naar boven">
+      
+      <span class="logo-text">VANBOVEN<small>Drone Media</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#top" class="active">Home</a>
+      <a href="#diensten">Diensten</a>
+      <a href="#promo">Promo</a>
+      <a href="#scannen">Landscanning</a>
+      <a href="#projecten">Projecten</a>
+      <a href="#vloot">Vloot</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-gold nav-cta">Offerte aanvragen <svg><use href="#arrow"/></svg></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero dark" id="top">
+    <div class="hero-media">
+      <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg">
+        <source src="media/hero.mp4" type="video/mp4" />
+      </video>
+      <img src="images/halderberge/woonwijk-polder.jpg" alt="Hoeven van bovenaf met de polder op de achtergrond" />
+    </div>
+    <div class="hero-shade"></div>
+
+    <div class="container hero-inner">
+      <p class="eyebrow on-dark anim" style="--d:.1s">Drone fotografie · Video · Landscanning</p>
+      <h1 class="hero-title">
+        <span class="mask"><span style="--d:.15s">Beelden die</span></span>
+        <span class="mask"><span style="--d:.3s">je <em>van bovenaf</em></span></span>
+        <span class="mask"><span style="--d:.45s">onthoudt</span></span>
+      </h1>
+      <p class="hero-sub anim" style="--d:.7s">Cinematische luchtbeelden voor bedrijven, scholen en gemeenten — en nauwkeurige kaarten en gewasscans voor de landbouw. Van vlucht tot eindmontage, alles in eigen hand.</p>
+      <div class="hero-btns anim" style="--d:.85s">
+        <a href="#contact" class="btn btn-gold">Vraag vrijblijvende offerte aan <svg><use href="#arrow"/></svg></a>
+        <a href="#projecten" class="btn btn-line">Bekijk projecten <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+
+    <div class="container hero-stats anim" style="--d:1s">
+      <div><strong><span data-count="8">0</span><i>+</i></strong><span>Drones in de vloot</span></div>
+      <div><strong><span data-count="5">0</span></strong><span>Dorpen vastgelegd</span></div>
+      <div><strong><span data-count="4">0</span><i>K</i></strong><span>Video resolutie</span></div>
+      <div><strong>A<i>–</i>Z</strong><span>Vlucht tot montage</span></div>
+    </div>
+  </section>
+
+  <!-- ============ DIENSTEN ============ -->
+  <section class="section light" id="diensten">
+    <div class="container">
+      <div class="split-head">
+        <div>
+          <p class="eyebrow reveal">Onze diensten</p>
+          <h2 class="reveal">Vakwerk van <br>start tot <em>landing</em></h2>
+        </div>
+        <div class="reveal">
+          <p class="muted">Van één perfecte luchtfoto tot een complete promotiefilm of een gedetailleerde gewasscan van een heel perceel. Kies wat bij je past.</p>
+          <a href="#contact" class="link">Bespreek je project <svg><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+
+      <div class="service-grid">
+        <a href="#promo" class="service reveal">
+          <div class="service-top"><span class="idx">01</span><span class="plus">+</span></div>
+          <div class="service-media"><video muted loop playsinline autoplay preload="metadata" poster="media/promo-poster.jpg"><source src="media/promo-preview.mp4" type="video/mp4"></video></div>
+          <h3>Promotie&shy;video's</h3>
+          <p>Concept, drone- en grondopnames en een volledige montage met kleurcorrectie en muziek.</p>
+        </a>
+        <a href="#fotografie" class="service reveal">
+          <div class="service-top"><span class="idx">02</span><span class="plus">+</span></div>
+          <div class="service-media"><img src="images/portfolio/haven.jpg" alt="Haven Oudenbosch van bovenaf" loading="lazy"></div>
+          <h3>Lucht&shy;fotografie</h3>
+          <p>Landschappen, dorpen en evenementen — vanaf een hoogte waar patronen zichtbaar worden.</p>
+        </a>
+        <a href="#bedrijven" class="service reveal">
+          <div class="service-top"><span class="idx">03</span><span class="plus">+</span></div>
+          <div class="service-media"><img src="images/portfolio/bedrijventerrein.jpg" alt="Bedrijventerrein Oud Gastel" loading="lazy"></div>
+          <h3>Bedrijfs&shy;opnames</h3>
+          <p>Panden, terreinen, bouwvoortgang en dynamische FPV fly-throughs voor je merk.</p>
+        </a>
+        <a href="#scannen" class="service reveal">
+          <div class="service-top"><span class="idx">04</span><span class="plus">+</span></div>
+          <div class="service-media"><img src="images/portfolio/akkers.jpg" alt="Akkers bij Oud Gastel" loading="lazy"></div>
+          <h3>Land&shy;scanning</h3>
+          <p>Automatische mapping-vluchten en thermische gewasanalyse met de DJI Matrice 30T.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROMO ============ -->
+  <section class="section dark promo" id="promo">
+    <div class="container promo-grid">
+      <div>
+        <p class="eyebrow on-dark reveal">Uitgelicht project</p>
+        <h2 class="reveal">Promotievideo <br><em>Autoschadeherstel</em></h2>
+        <p class="muted-light reveal">Voor de open dag van de opleiding Autoschadeherstel van <strong>Curio</strong> maakte ik een complete promotievideo. Gevlogen met de <strong>DJI Neo 2</strong>, dwars door de werkplaats heen. Van het eerste idee tot de laatste frame: filmen, monteren, color graden en afwerken.</p>
+        <ul class="tick-list reveal">
+          <li>Concept &amp; shotlist</li>
+          <li>Fly-through met de DJI Neo 2</li>
+          <li>Volledige montage &amp; color grading</li>
+        </ul>
+        <blockquote class="quote reveal">
+          <span>“</span>
+          De opdracht: binnen twee minuten laten zien wat er allemaal gebeurt in de opleiding.
+        </blockquote>
+      </div>
+
+      <div class="video-wrap reveal">
+        <div class="video-frame" id="videoFrame">
+                    <video id="promoVideo" playsinline preload="metadata" poster="media/promo-poster.jpg">
+            <source src="media/promo.mp4" type="video/mp4" />
+          </video>
+          <button class="play-btn" id="playBtn" aria-label="Video afspelen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></button>
+          <span class="video-tag">Bekijk de film · 1:45</span>
+        </div>
+        <div class="video-badge">
+          <svg viewBox="0 0 200 200" class="spin-text"><defs><path id="c1" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#c1">FLY-THROUGH · DJI NEO 2 · EIGEN MONTAGE · </textPath></text></svg>
+          <b>NEO 2</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOTOGRAFIE ============ -->
+  <section class="photo-band dark" id="fotografie">
+    <div class="band-bg"><img class="parallax" data-speed="0.18" src="images/portfolio/dorp-rivier.jpg" alt="" /></div>
+    <div class="band-shade"></div>
+    <div class="container band-inner">
+      <div class="band-head">
+        <p class="eyebrow on-dark reveal">Luchtfotografie</p>
+        <h2 class="reveal">Het landschap, <br>in <em>perspectief</em></h2>
+      </div>
+      <div class="float-gallery">
+        <figure class="fg fg1 reveal"><img src="images/portfolio/watertoren.jpg" alt="Watertoren van bovenaf" loading="lazy"><figcaption>Stampersgat</figcaption></figure>
+        <figure class="fg fg2 reveal"><video class="loop-video" autoplay muted loop playsinline preload="auto" poster="media/boot-poster.jpg" aria-label="Boot vaart over het kanaal bij Stampersgat"><source src="media/boot.mp4" type="video/mp4"></video><figcaption>Stampersgat</figcaption></figure>
+        <figure class="fg fg3 reveal"><img src="images/portfolio/brug-kanaal.jpg" alt="Brug over het kanaal met windmolens" loading="lazy"><figcaption>Stampersgat</figcaption></figure>
+        <figure class="fg fg4 reveal"><img src="images/portfolio/haven.jpg" alt="Haven van Oudenbosch" loading="lazy"><figcaption>Haven Oudenbosch</figcaption></figure>
+      </div>
+
+      <div class="yt-feature">
+        <div class="yt-text reveal">
+          <p class="eyebrow on-dark">Omgevingsvideo</p>
+          <h3>Asterplas, <em>Breda</em></h3>
+          <p class="muted-light">Een rustige omgevingsvideo van de Asterplas in Breda, gevlogen met de DJI Mini 3.</p>
+          <div class="yt-meta"><span>DJI Mini 3</span><span>Breda</span><span>Omgeving</span></div>
+        </div>
+        <div class="yt-frame reveal" id="ytFrame" data-id="NArFexlL8Ig">
+          <img src="https://i.ytimg.com/vi/NArFexlL8Ig/maxresdefault.jpg" alt="Omgevingsvideo Asterplas Breda" loading="lazy" onerror="this.src='https://i.ytimg.com/vi/NArFexlL8Ig/hqdefault.jpg'">
+          <button class="play-btn" aria-label="Video afspelen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></button>
+          <span class="video-tag">Bekijk op de site · YouTube</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEDRIJVEN ============ -->
+  <section class="section light" id="bedrijven">
+    <div class="container about-grid">
+      <div class="collage reveal">
+        <img class="c-main" src="images/portfolio/bedrijventerrein.jpg" alt="Bedrijventerrein Oud Gastel vanuit de lucht" loading="lazy">
+        <img class="c-small" src="images/portfolio/bedrijfshal.jpg" alt="Bedrijfshal in Stampersgat vanuit de lucht" loading="lazy">
+        <div class="round-badge">
+          <svg viewBox="0 0 200 200" class="spin-text"><defs><path id="c2" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text><textPath href="#c2">VOOR BEDRIJVEN · VAN BOVENAF · </textPath></text></svg>
+          <b>FPV</b>
+        </div>
+      </div>
+      <div>
+        <p class="eyebrow reveal">Voor bedrijven</p>
+        <h2 class="reveal">Laat zien <br>wie je bent, <br><em>van bovenaf</em></h2>
+        <p class="muted reveal">Een sterke eerste indruk begint in de lucht. Ik maak beelden van je pand, terrein of project die je direct kunt gebruiken voor je website, social media, vacatures en presentaties.</p>
+        <div class="feature-rows">
+          <div class="frow reveal"><span>01</span><div><b>Bedrijfspanden &amp; terreinen</b><p>Overzichtsbeelden die laten zien waar en hoe groot je bent.</p></div></div>
+          <div class="frow reveal"><span>02</span><div><b>Bouw &amp; voortgang</b><p>Periodieke vluchten om je project stap voor stap vast te leggen.</p></div></div>
+          <div class="frow reveal"><span>03</span><div><b>FPV fly-throughs</b><p>Met de Avata dwars door je pand: dynamisch en vol energie.</p></div></div>
+        </div>
+        <a href="#contact" class="btn btn-dark reveal">Plan een vlucht <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FLY-BY + LANDSCANNING ============ -->
+  <section class="scan dark" id="scannen">
+    <div class="flyby" aria-hidden="true">
+      <div class="flyby-beam"></div>
+      <img class="flyby-drone" src="images/drones/mini2-cutout.png" alt="" />
+    </div>
+
+    <div class="scan-sticky">
+      <div class="container scan-layout">
+        <div class="scan-text">
+          <p class="eyebrow on-dark">Landbouw &amp; mapping</p>
+          <h2>Zo werkt <br><em>landscanning</em></h2>
+          <ol class="steps" id="steps">
+            <li data-n="01"><b>Vlieggebied tekenen</b><p>Op een kaart teken ik het perceel dat gescand moet worden. De app berekent automatisch de beste vliegroute.</p></li>
+            <li data-n="02"><b>Automatische vlucht</b><p>De drone vliegt zelfstandig baan voor baan over het land, op vaste hoogte en snelheid.</p></li>
+            <li data-n="03"><b>Foto's van bovenaf</b><p>Elke paar meter een foto recht naar beneden, met 70–80% overlap zodat er niets gemist wordt.</p></li>
+            <li data-n="04"><b>Eén scherpe kaart</b><p>Honderden foto's worden samengevoegd tot één nauwkeurige orthofoto of 3D-model.</p></li>
+            <li data-n="05"><b>Gewasanalyse</b><p>Met de thermische camera van de Matrice 30T worden stress, ziektes en droge plekken zichtbaar — vóórdat je ze ziet.</p></li>
+          </ol>
+        </div>
+
+        <div class="scan-card">
+          <div class="scan-topbar">
+            <span><i class="dot"></i> MISSIE · PERCEEL 07</span>
+            <span id="scanPct">0%</span>
+          </div>
+          <svg id="scanSvg" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <pattern id="rows" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(8)"><rect width="10" height="10" fill="#2f5a2a"/><rect width="10" height="4" fill="#3b6e33"/></pattern>
+              <pattern id="rows2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><rect width="12" height="12" fill="#6a6a33"/><rect width="12" height="5" fill="#7d7b3c"/></pattern>
+              <pattern id="rows3" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><rect width="9" height="9" fill="#274a2b"/><rect width="9" height="3" fill="#335f36"/></pattern>
+              <radialGradient id="hot1"><stop offset="0" stop-color="#ff3b30"/><stop offset=".45" stop-color="#ff9f0a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient>
+              <radialGradient id="hot2"><stop offset="0" stop-color="#ff9f0a"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient>
+              <linearGradient id="ndviBase" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#0f8a3c"/><stop offset=".5" stop-color="#2fbf55"/><stop offset="1" stop-color="#159447"/></linearGradient>
+              <mask id="scanMask"><path id="scanMaskPath" d="" fill="none" stroke="#fff" stroke-width="64" stroke-linecap="square"/></mask>
+            </defs>
+            <rect width="800" height="520" fill="#1a2a1a"/>
+            <g>
+              <polygon points="60,50 420,40 430,270 70,285" fill="url(#rows)"/>
+              <polygon points="420,40 740,55 735,250 430,270" fill="url(#rows2)"/>
+              <polygon points="70,285 430,270 440,480 80,470" fill="url(#rows3)"/>
+              <polygon points="430,270 735,250 730,470 440,480" fill="url(#rows)"/>
+              <path d="M0 500 C200 490 400 505 800 492" stroke="#5c5440" stroke-width="10" fill="none"/>
+              <g fill="#173118"><circle cx="30" cy="80" r="16"/><circle cx="22" cy="140" r="12"/><circle cx="770" cy="300" r="14"/><circle cx="775" cy="360" r="18"/></g>
+            </g>
+            <g mask="url(#scanMask)">
+              <rect x="40" y="30" width="720" height="460" fill="url(#ndviBase)"/>
+              <rect x="40" y="30" width="720" height="460" fill="url(#rows)" opacity=".18"/>
+              <ellipse cx="560" cy="140" rx="90" ry="60" fill="url(#hot2)"/>
+              <ellipse cx="250" cy="370" rx="80" ry="55" fill="url(#hot1)"/>
+              <ellipse cx="640" cy="390" rx="55" ry="40" fill="url(#hot2)"/>
+              <g stroke="rgba(0,0,0,.25)" stroke-width="1.5" fill="none">
+                <polygon points="60,50 420,40 430,270 70,285"/><polygon points="420,40 740,55 735,250 430,270"/>
+                <polygon points="70,285 430,270 440,480 80,470"/><polygon points="430,270 735,250 730,470 440,480"/>
+              </g>
+            </g>
+            <polygon id="boundary" points="50,35 750,35 750,485 50,485" fill="rgba(216,183,126,.06)" stroke="#d8b77e" stroke-width="2.5" stroke-dasharray="10 8"/>
+            <path id="flightPath" d="" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5" stroke-dasharray="4 7"/>
+            <g id="shots"></g>
+            <g id="alerts" opacity="0">
+              <g transform="translate(250 370)"><circle r="26" class="pulse"/><circle r="5" fill="#fff"/></g>
+              <g transform="translate(560 140)"><circle r="26" class="pulse"/><circle r="5" fill="#fff"/></g>
+              <g transform="translate(250 370)"><rect x="34" y="-34" width="160" height="30" rx="4" fill="rgba(13,26,20,.9)" stroke="#ff9f0a"/><text x="46" y="-14" fill="#fff" font-size="13" font-family="Archivo">⚠ Gewasstress · 0,4 ha</text></g>
+              <g transform="translate(560 140)"><rect x="-200" y="30" width="170" height="30" rx="4" fill="rgba(13,26,20,.9)" stroke="#ffd60a"/><text x="-188" y="50" fill="#fff" font-size="13" font-family="Archivo">Droogte · irrigatie nodig</text></g>
+            </g>
+            <g id="scanDrone" transform="translate(78 67)">
+              <circle r="34" fill="rgba(79,208,138,.14)" stroke="rgba(79,208,138,.6)" stroke-width="1" class="footprint"/>
+              <use href="#drone" x="-26" y="-26" width="52" height="52" style="color:#fff"/>
+            </g>
+          </svg>
+          <div class="scan-legend">
+            <span><i style="background:#1fae4f"></i>Gezond</span>
+            <span><i style="background:#ffd60a"></i>Lichte stress</span>
+            <span><i style="background:#ff3b30"></i>Probleemzone</span>
+            <span class="photos-count"><b id="shotCount">0</b> foto's</span>
+          </div>
+        </div>
+      </div>
+      <div class="scan-progress"><span id="scanBar"></span></div>
+    </div>
+  </section>
+
+  <!-- ============ VOOR / NA SLIDER ============ -->
+  <section class="section light compare-sec" id="landbouw">
+    <div class="container compare-grid">
+      <div>
+        <p class="eyebrow reveal">Gewoon vs. thermisch</p>
+        <h2 class="reveal">Zie wat <br>het oog <em>mist</em></h2>
+        <p class="muted reveal">Links zie je een normale luchtfoto, rechts dezelfde plek door de thermische camera. Sleep over de foto om het verschil te zien. Warme en droge plekken lichten direct op.</p>
+        <div class="mini-stats reveal">
+          <div><b>±2 cm</b><span>Detail per pixel</span></div>
+          <div><b>-20 / 150°C</b><span>Thermisch bereik</span></div>
+        </div>
+      </div>
+      <div class="compare reveal" id="compare">
+        <img src="images/portfolio/akkers.jpg" alt="Normale luchtfoto van een veld" class="cmp-base" draggable="false">
+        <div class="cmp-top" id="cmpTop">
+          <img src="images/portfolio/akkers.jpg" alt="Thermische weergave" class="thermal" draggable="false">
+          <span class="cmp-heat"></span>
+        </div>
+        <span class="cmp-label l">Foto</span>
+        <span class="cmp-label r">Thermisch</span>
+        <div class="cmp-handle" id="cmpHandle"><span>‹ ›</span></div>
+      </div>
+    </div>
+
+    <div class="container agri-row">
+      <figure class="reveal"><img src="images/portfolio/akkers.jpg" alt="Akkers van bovenaf" loading="lazy"><figcaption><span>Landbouw</span>Oud Gastel</figcaption></figure>
+      <figure class="reveal"><img src="images/portfolio/akker-kanaal.jpg" alt="Akker langs het kanaal" loading="lazy"><figcaption><span>Landbouw</span>Stampersgat</figcaption></figure>
+      <figure class="reveal"><img src="images/portfolio/watertoren-dorp.jpg" alt="Dorp met watertoren tussen de velden" loading="lazy"><figcaption><span>Polder</span>Stampersgat</figcaption></figure>
+      <figure class="reveal"><img src="images/portfolio/dorpskerk-polder.jpg" alt="Dorpskerk met de polder erachter" loading="lazy"><figcaption><span>Polder</span>Stampersgat</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTEN: HALDERBERGE ============ -->
+  <section class="section cream2" id="projecten">
+    <div class="container">
+      <div class="split-head">
+        <div>
+          <p class="eyebrow reveal">Opdracht gemeente Halderberge</p>
+          <h2 class="reveal">Trots op <br>elk <em>dorp</em></h2>
+        </div>
+        <div class="reveal">
+          <p class="muted">In opdracht van de gemeente Halderberge legde ik alle kernen vast vanuit de lucht: de dorpen, kerken, voetbalverenigingen, het water en de natuur eromheen. Foto én video, van planning tot eindresultaat.</p>
+          <div class="village-tags">
+            <span>Oudenbosch</span><span>Hoeven</span><span>Bosschenhoofd</span><span>Oud Gastel</span><span>Stampersgat</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters reveal" id="filters">
+        <button class="active" data-filter="all">Alles</button>
+        <button data-filter="dorp">Dorpskernen</button>
+        <button data-filter="kerk">Kerken</button>
+        <button data-filter="sport">Voetbalverenigingen</button>
+        <button data-filter="spoor">Spoor</button>
+      </div>
+
+      <div class="project-grid" id="gemGrid">
+        <figure data-cat="kerk" class="big"><img src="images/halderberge/basiliek-oudenbosch.jpg" alt="Basiliek van Oudenbosch van bovenaf" loading="lazy"><figcaption><span>Kerk</span>Oudenbosch</figcaption></figure>
+        <figure data-cat="dorp"><img src="images/halderberge/saint-louis-oudenbosch.jpg" alt="Saint-Louis in Oudenbosch van bovenaf" loading="lazy"><figcaption><span>Dorpskern</span>Oudenbosch</figcaption></figure>
+        <figure data-cat="kerk"><img src="images/halderberge/kerk-voorgevel.jpg" alt="Bakstenen kerk van bovenaf" loading="lazy"><figcaption><span>Kerk</span>Hoeven</figcaption></figure>
+        <figure data-cat="dorp"><img src="images/halderberge/oudenbosch-centrum.jpg" alt="Centrum van Oudenbosch met de basiliek" loading="lazy"><figcaption><span>Dorpskern</span>Oudenbosch</figcaption></figure>
+        <figure data-cat="spoor"><img src="images/halderberge/station-spoor.jpg" alt="Station en spoor van bovenaf" loading="lazy"><figcaption><span>Spoor</span>Oudenbosch</figcaption></figure>
+        <figure data-cat="dorp"><img src="images/halderberge/kerk-landschap.jpg" alt="Dorpskern met kerk en polder" loading="lazy"><figcaption><span>Dorpskern</span>Hoeven</figcaption></figure>
+        <figure data-cat="dorp"><img src="images/halderberge/woonwijk-polder.jpg" alt="Woonwijk met de polder op de achtergrond" loading="lazy"><figcaption><span>Dorpskern</span>Hoeven</figcaption></figure>
+        <figure data-cat="sport"><img src="images/portfolio/sportpark-tennis.jpg" alt="Sportpark met voetbalvelden en tennisbanen" loading="lazy"><figcaption><span>Voetbal</span>Stampersgat</figcaption></figure>
+        <figure data-cat="sport"><img src="images/portfolio/kunstgrasveld.jpg" alt="Kunstgrasveld van een voetbalvereniging" loading="lazy"><figcaption><span>Voetbal</span>Oud Gastel</figcaption></figure>
+        <figure data-cat="sport"><img src="images/portfolio/sportpark-velden.jpg" alt="Voetbalvelden van bovenaf" loading="lazy"><figcaption><span>Voetbal</span>Stampersgat</figcaption></figure>
+        <figure data-cat="sport"><img src="images/portfolio/sportpark-overzicht.jpg" alt="Overzicht van een sportpark" loading="lazy"><figcaption><span>Voetbal</span>Oud Gastel</figcaption></figure>
+        <figure data-cat="kerk"><img src="images/portfolio/saint-louis-voorkant.jpg" alt="Saint-Louis kapel met binnenplein" loading="lazy"><figcaption><span>Kerk</span>Oudenbosch</figcaption></figure>
+        <figure data-cat="kerk"><img src="images/portfolio/basiliek-voorkant.jpg" alt="Voorgevel van de Basiliek van Oudenbosch" loading="lazy"><figcaption><span>Kerk</span>Oudenbosch</figcaption></figure>
+        <figure data-cat="dorp"><img src="images/portfolio/haven-gracht.jpg" alt="Haven en gracht van Oudenbosch" loading="lazy"><figcaption><span>Dorpskern</span>Haven Oudenbosch</figcaption></figure>
+      </div>
+
+      <div class="gem-videos">
+        <div class="gv-head">
+          <p class="eyebrow reveal">Video's voor de gemeente</p>
+          <h3 class="reveal">Halderberge <em>in beweging</em></h3>
+          <p class="muted reveal">Beweeg over een video voor een voorproefje, klik om hem helemaal te bekijken.</p>
+        </div>
+        <div class="vgrid">
+        <button class="vcard big reveal" data-src="media/gemeente/zonsondergang-paraglider.mp4" data-title="Bosschenhoofd · Oudenbosch">
+          <video muted loop playsinline preload="none" poster="media/gemeente/zonsondergang-paraglider.jpg"><source src="media/gemeente/zonsondergang-paraglider-preview.mp4" type="video/mp4"></video>
+          <span class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vc-info"><span class="vc-tag">Natuur</span><b>Bosschenhoofd · Oudenbosch</b><i>0:20</i></span>
+        </button>
+        <button class="vcard wide reveal" data-src="media/gemeente/dorp-dorpskerk.mp4" data-title="Bosschenhoofd">
+          <video muted loop playsinline preload="none" poster="media/gemeente/dorp-dorpskerk.jpg"><source src="media/gemeente/dorp-dorpskerk-preview.mp4" type="video/mp4"></video>
+          <span class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vc-info"><span class="vc-tag">Dorpskern</span><b>Bosschenhoofd</b><i>0:44</i></span>
+        </button>
+        <button class="vcard  reveal" data-src="media/gemeente/dorp-paragliders.mp4" data-title="Bosschenhoofd">
+          <video muted loop playsinline preload="none" poster="media/gemeente/dorp-paragliders.jpg"><source src="media/gemeente/dorp-paragliders-preview.mp4" type="video/mp4"></video>
+          <span class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vc-info"><span class="vc-tag">Natuur</span><b>Bosschenhoofd</b><i>0:30</i></span>
+        </button>
+        <button class="vcard  reveal" data-src="media/gemeente/haven-oudenbosch.mp4" data-title="Haven Oudenbosch">
+          <video muted loop playsinline preload="none" poster="media/gemeente/haven-oudenbosch.jpg"><source src="media/gemeente/haven-oudenbosch-preview.mp4" type="video/mp4"></video>
+          <span class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vc-info"><span class="vc-tag">Dorpskern</span><b>Haven Oudenbosch</b><i>0:17</i></span>
+        </button>
+        <button class="vcard  reveal" data-src="media/gemeente/kanaal.mp4" data-title="Stampersgat">
+          <video muted loop playsinline preload="none" poster="media/gemeente/kanaal.jpg"><source src="media/gemeente/kanaal-preview.mp4" type="video/mp4"></video>
+          <span class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vc-info"><span class="vc-tag">Natuur</span><b>Stampersgat</b><i>0:44</i></span>
+        </button>
+        <button class="vcard wide reveal" data-src="media/gemeente/carnavalswagens.mp4" data-title="Bosschenhoofd">
+          <video muted loop playsinline preload="none" poster="media/gemeente/carnavalswagens.jpg"><source src="media/gemeente/carnavalswagens-preview.mp4" type="video/mp4"></video>
+          <span class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vc-info"><span class="vc-tag">Evenement</span><b>Bosschenhoofd</b><i>0:29</i></span>
+        </button>
+        <button class="vcard  reveal" data-src="media/gemeente/kanaal-boot.mp4" data-title="Stampersgat">
+          <video muted loop playsinline preload="none" poster="media/gemeente/kanaal-boot.jpg"><source src="media/gemeente/kanaal-boot-preview.mp4" type="video/mp4"></video>
+          <span class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="vc-info"><span class="vc-tag">Natuur</span><b>Stampersgat</b><i>0:04</i></span>
+        </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VLOOT ============ -->
+  <section class="section light" id="vloot">
+    <div class="container">
+      <div class="split-head">
+        <div>
+          <p class="eyebrow reveal">De vloot</p>
+          <h2 class="reveal">De juiste drone <br>voor elke <em>klus</em></h2>
+        </div>
+        <p class="muted reveal">Acht drones, elk met een eigen specialiteit. Van industriële thermische scans tot compacte drones die overal mogen vliegen.</p>
+      </div>
+
+      <div class="fleet-cards">
+        <article class="dcard featured reveal">
+          <div class="dc-media"><img src="images/drones/matrice30.jpg" alt="DJI Matrice 30T" loading="lazy"></div>
+          <div class="dc-body"><span class="idx">01</span><span class="tag">Pro · Thermisch</span><h3>DJI Matrice 30T</h3><p>Industriële drone met thermische camera, zoom en laser-afstandsmeter. Voor gewasanalyse, inspecties en grote mapping-missies.</p></div>
+        </article>
+        <article class="dcard  reveal">
+          <div class="dc-media"><img src="images/drones/mavic3.jpg" alt="DJI Mavic 3 Classic" loading="lazy"></div>
+          <div class="dc-body"><span class="idx">02</span><span class="tag">Cinema</span><h3>DJI Mavic 3 Classic</h3><p>Hasselblad 4/3-sensor voor de scherpste foto's en cinematische 5.1K video.</p></div>
+        </article>
+        <article class="dcard  reveal">
+          <div class="dc-media"><img src="images/drones/avata360.jpg" alt="DJI Avata 360" loading="lazy"></div>
+          <div class="dc-body"><span class="idx">03</span><span class="tag">FPV · 360°</span><h3>DJI Avata 360</h3><p>360°-opnames vanuit FPV, achteraf vrij te kadreren.</p></div>
+        </article>
+        <article class="dcard  reveal">
+          <div class="dc-media"><img src="images/drones/avata.jpg" alt="DJI Avata" loading="lazy"></div>
+          <div class="dc-body"><span class="idx">04</span><span class="tag">FPV</span><h3>DJI Avata</h3><p>Wendbare cinewhoop voor fly-throughs binnen en rond gebouwen.</p></div>
+        </article>
+        <article class="dcard  reveal">
+          <div class="dc-media"><img src="images/drones/mini3.jpg" alt="DJI Mini 3" loading="lazy"></div>
+          <div class="dc-body"><span class="idx">05</span><span class="tag">Compact</span><h3>DJI Mini 3</h3><p>Onder de 249 gram, ideaal bij evenementen en in bebouwd gebied.</p></div>
+        </article>
+        <article class="dcard  reveal">
+          <div class="dc-media"><img src="images/drones/mini2.jpg" alt="DJI Mini 2" loading="lazy"></div>
+          <div class="dc-body"><span class="idx">06</span><span class="tag">Compact</span><h3>DJI Mini 2</h3><p>Betrouwbare, compacte drone voor snelle opnames onderweg.</p></div>
+        </article>
+        <article class="dcard  reveal">
+          <div class="dc-media"><img src="images/drones/neo2.jpg" alt="DJI Neo 2" loading="lazy"></div>
+          <div class="dc-body"><span class="idx">07</span><span class="tag">Follow-me</span><h3>DJI Neo 2</h3><p>Volgt automatisch en vliegt veilig binnen. Gebruikt voor de Autoschadeherstel-film.</p></div>
+        </article>
+        <article class="dcard  reveal">
+          <div class="dc-media"><img src="images/drones/neo.jpg" alt="DJI Neo" loading="lazy"></div>
+          <div class="dc-body"><span class="idx">08</span><span class="tag">Follow-me</span><h3>DJI Neo</h3><p>Mini-drone voor creatieve quickshots dichtbij.</p></div>
+        </article>
+      </div>
+      <p class="credit-note">Productfoto's drones: © DJI.</p>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta dark">
+    <img class="parallax" data-speed="0.15" src="images/halderberge/kerk-landschap.jpg" alt="" />
+    <div class="cta-shade"></div>
+    <div class="container cta-inner">
+      <p class="eyebrow on-dark center reveal">Vrijblijvende offerte</p>
+      <h2 class="reveal">Klaar voor je <br>volgende <em>vlucht?</em></h2>
+      <p class="muted-light reveal">Heb je een idee voor een video, foto's of een scan van je land? Neem contact op en je ontvangt binnen 24 uur een voorstel.</p>
+      <div class="hero-btns center reveal">
+        <a href="#contact" class="btn btn-gold">Neem contact op <svg><use href="#arrow"/></svg></a>
+        <a href="#projecten" class="btn btn-line">Bekijk projecten <svg><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section light" id="contact">
+    <div class="container contact-grid">
+      <div>
+        <p class="eyebrow reveal">Contact</p>
+        <h2 class="reveal">Vertel me <br>over je <em>project</em></h2>
+        <p class="muted reveal">Vul het formulier in en ik neem zo snel mogelijk contact met je op. Liever direct bellen of appen? Dat kan natuurlijk ook.</p>
+        <div class="contact-cards reveal">
+          <div><span>Werkgebied</span><b>West-Brabant &amp; omgeving</b></div>
+          <div><span>Reactie</span><b>Binnen 24 uur</b></div>
+          <div><span>Vliegen</span><b>Gecertificeerd &amp; verzekerd</b></div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="row">
+          <label class="field"><span>Naam *</span><input type="text" name="naam" required placeholder="Je volledige naam" /></label>
+          <label class="field"><span>Bedrijf</span><input type="text" name="bedrijf" placeholder="Optioneel" /></label>
+        </div>
+        <div class="row">
+          <label class="field"><span>E-mail *</span><input type="email" name="email" required placeholder="naam@voorbeeld.nl" /></label>
+          <label class="field"><span>Telefoon</span><input type="tel" name="telefoon" placeholder="06 ..." /></label>
+        </div>
+        <div class="field">
+          <span>Waar ben je naar op zoek?</span>
+          <div class="chips">
+            <label><input type="checkbox" name="dienst" value="Promotievideo" /><i>Promotievideo</i></label>
+            <label><input type="checkbox" name="dienst" value="Luchtfotografie" /><i>Luchtfotografie</i></label>
+            <label><input type="checkbox" name="dienst" value="Bedrijfsopnames" /><i>Bedrijfsopnames</i></label>
+            <label><input type="checkbox" name="dienst" value="Landscanning" /><i>Landscanning</i></label>
+            <label><input type="checkbox" name="dienst" value="FPV" /><i>FPV</i></label>
+          </div>
+        </div>
+        <div class="row">
+          <label class="field"><span>Locatie</span><input type="text" name="locatie" placeholder="Plaats of adres" /></label>
+          <label class="field"><span>Gewenste datum</span><input type="date" name="datum" /></label>
+        </div>
+        <label class="field"><span>Bericht *</span><textarea name="bericht" rows="5" required placeholder="Vertel kort wat je wilt laten vastleggen"></textarea></label>
+        <button type="submit" class="btn btn-dark btn-full"><span>Verstuur aanvraag</span> <svg><use href="#arrow"/></svg></button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer dark">
+    <div class="container">
+      <div class="giant" aria-hidden="true">VANBOVEN</div>
+      <div class="footer-grid">
+        <div>
+          <a href="#top" class="logo"><span class="logo-text">VANBOVEN<small>Drone Media</small></span></a>
+          <p class="muted-light">Luchtbeelden, video en landscanning met oog voor detail.</p>
+        </div>
+        <div><h4>Menu</h4><a href="#diensten">Diensten</a><a href="#promo">Promo</a><a href="#scannen">Landscanning</a><a href="#projecten">Projecten</a><a href="#contact">Contact</a></div>
+        <div><h4>Diensten</h4><span>Promotievideo's</span><span>Luchtfotografie</span><span>Bedrijfsopnames</span><span>Landscanning</span></div>
+        <div><h4>Contact</h4><a href="#contact">Offerte aanvragen</a><span>West-Brabant</span></div>
+      </div>
+      <details class="credits"><summary>Fotocredits drones</summary><ul><li>Productfoto's van de drones: © DJI (dji.com)</li><li>Overvliegende drone (DJI Mini 2, uitgesneden): <a href="https://commons.wikimedia.org/wiki/File:DJI_Mini_2.jpg" target="_blank" rel="noopener">Florian Fuchs</a>, CC BY-SA 4.0</li></ul></details>
+      <div class="footer-bottom"><span>© <span id="year"></span> VANBOVEN Drone Media</span><span>Drone fotografie · Video · Landscanning</span></div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" aria-label="Sluiten">×</button>
+    <div class="lb-inner"><video id="lbVideo" controls playsinline></video><p id="lbTitle"></p></div>
+  </div>
+
+  <a href="#contact" class="float-btn" aria-label="Contact opnemen"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
+
+  <script src="script.js?v=11"></script>
+</body>
+</html>
