@@ -339,7 +339,7 @@ figcaption > span { display: table; }
 
 /* ---------- Footer ---------- */
 .footer { padding: 6rem 0 2rem; overflow: hidden; }
-.giant { font-size: clamp(4rem, 17vw, 16rem); font-weight: 900; letter-spacing: -.05em; line-height: .85; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.16); text-align: center; margin-bottom: 4rem; white-space: nowrap; user-select: none; }
+.giant { font-size: clamp(2.4rem, 11.5vw, 12.5rem); font-weight: 900; letter-spacing: -.05em; line-height: .85; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.16); text-align: center; margin-bottom: 4rem; white-space: nowrap; user-select: none; }
 .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--line-l); }
 .footer-grid .muted-light { margin-top: 1.4rem; font-size: .95rem; max-width: 300px; }
 .footer h4 { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1.2rem; font-weight: 600; }
