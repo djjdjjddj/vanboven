@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
 
@@ -396,9 +396,7 @@
         </div>
         <div class="reveal">
           <p class="muted">In opdracht van de gemeente Halderberge legde ik alle kernen vast vanuit de lucht: de dorpen, kerken, voetbalverenigingen, het water en de natuur eromheen. Foto én video, van planning tot eindresultaat.</p>
-          <div class="village-tags">
-            <span>Oudenbosch</span><span>Hoeven</span><span>Bosschenhoofd</span><span>Oud Gastel</span><span>Stampersgat</span>
-          </div>
+          <div class="village-tags" id="villageTags"><button type="button" data-place="Oudenbosch">Oudenbosch</button><button type="button" data-place="Hoeven">Hoeven</button><button type="button" data-place="Bosschenhoofd">Bosschenhoofd</button><button type="button" data-place="Oud Gastel">Oud Gastel</button><button type="button" data-place="Stampersgat">Stampersgat</button></div>
         </div>
       </div>
 
@@ -410,6 +408,7 @@
         <button data-filter="spoor">Spoor</button>
       </div>
 
+      <p class="place-note" id="placeNote" hidden></p>
       <div class="project-grid" id="gemGrid">
         <figure data-cat="kerk" class="big"><img src="images/halderberge/basiliek-oudenbosch.jpg" alt="Basiliek van Oudenbosch van bovenaf" loading="lazy"><figcaption><span>Kerk</span>Oudenbosch</figcaption></figure>
         <figure data-cat="dorp"><img src="images/halderberge/saint-louis-oudenbosch.jpg" alt="Saint-Louis in Oudenbosch van bovenaf" loading="lazy"><figcaption><span>Dorpskern</span>Oudenbosch</figcaption></figure>
@@ -602,11 +601,13 @@
 
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <button class="lb-close" aria-label="Sluiten">×</button>
-    <div class="lb-inner"><video id="lbVideo" controls playsinline></video><p id="lbTitle"></p></div>
+    <button class="lb-nav lb-prev" aria-label="Vorige foto">‹</button>
+    <div class="lb-inner"><video id="lbVideo" controls playsinline></video><img id="lbImg" alt="" /><p id="lbTitle"></p></div>
+    <button class="lb-nav lb-next" aria-label="Volgende foto">›</button>
   </div>
 
   <a href="#contact" class="float-btn" aria-label="Contact opnemen"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
 
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>

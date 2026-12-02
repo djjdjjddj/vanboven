@@ -117,6 +117,7 @@ $$(".vcard").forEach((card) => {
     card.addEventListener("mouseleave", () => { v.pause(); });
   }
   card.addEventListener("click", () => {
+    lb.classList.remove("photo", "multi");
     lbVideo.src = card.dataset.src;
     $("#lbTitle").innerHTML = card.dataset.title;
     lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
@@ -131,25 +132,105 @@ if (!canHover) {
   }), { threshold: 0.6 });
   $$(".vcard").forEach((c) => vio.observe(c));
 }
-function closeLb() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lbVideo.pause(); lbVideo.removeAttribute("src"); lbVideo.load(); }
+function closeLb() { lb.classList.remove("open", "photo", "multi"); lb.setAttribute("aria-hidden", "true"); lbVideo.pause(); lbVideo.removeAttribute("src"); lbVideo.load(); }
 $(".lb-close").addEventListener("click", closeLb);
 lb.addEventListener("click", (e) => { if (e.target === lb) closeLb(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
 
-/* ---------- Gemeente filter ---------- */
+/* ---------- Gemeente filter: soort + plaats ---------- */
+let catFilter = "all", placeFilter = null;
+const placeOf = (el) => (el.querySelector("figcaption, .vc-info b")?.textContent || "");
+function applyFilters() {
+  let shown = 0;
+  $$("#gemGrid figure").forEach((fig) => {
+    const okCat = catFilter === "all" || fig.dataset.cat === catFilter;
+    const okPlace = !placeFilter || placeOf(fig).includes(placeFilter);
+    const show = okCat && okPlace;
+    if (show) shown++;
+    fig.classList.toggle("hide", !show);
+    fig.classList.remove("pop");
+    if (show) { void fig.offsetWidth; fig.classList.add("pop"); }
+  });
+  let vids = 0;
+  $$(".vgrid .vcard").forEach((v) => {
+    const show = !placeFilter || placeOf(v).includes(placeFilter);
+    if (show) vids++;
+    v.classList.toggle("hide", !show);
+  });
+  const note = $("#placeNote");
+  if (placeFilter) {
+    note.hidden = false;
+    note.innerHTML = shown
+      ? `Je ziet nu alles uit <b>${placeFilter}</b>: ${shown} foto${shown === 1 ? "" : "'s"}${vids ? ` en ${vids} video${vids === 1 ? "" : "'s"} (verderop)` : ""}. Klik nog een keer op ${placeFilter} om alles te zien.`
+      : `Van <b>${placeFilter}</b> staan hier geen foto's${catFilter !== "all" ? " in deze categorie" : ""}${vids ? `, maar wel ${vids} video${vids === 1 ? "" : "'s"} — scroll naar beneden` : ""}.`;
+  } else note.hidden = true;
+}
 $$("#filters button").forEach((btn) =>
   btn.addEventListener("click", () => {
     $$("#filters button").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    const f = btn.dataset.filter;
-    $$("#gemGrid figure").forEach((fig) => {
-      const show = f === "all" || fig.dataset.cat === f;
-      fig.classList.toggle("hide", !show);
-      fig.classList.remove("pop");
-      if (show) { void fig.offsetWidth; fig.classList.add("pop"); }
-    });
+    catFilter = btn.dataset.filter;
+    applyFilters();
   })
 );
+$$("#villageTags button").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const p = btn.dataset.place;
+    placeFilter = placeFilter === p ? null : p;
+    $$("#villageTags button").forEach((b) => b.classList.toggle("active", b.dataset.place === placeFilter));
+    applyFilters();
+    $("#filters").scrollIntoView({ behavior: "smooth", block: "start" });
+  })
+);
+
+/* ---------- Foto's groot bekijken ---------- */
+const lbImg = $("#lbImg");
+let lbList = [], lbIndex = 0;
+const imgOf = (el) => (el.tagName === "IMG" ? el : el.querySelector("img"));
+const zoomFigures = () => $$("#gemGrid figure, .agri-row figure, .float-gallery figure, .collage img").filter((f) => imgOf(f));
+function showPhoto(i) {
+  lbIndex = (i + lbList.length) % lbList.length;
+  const el = lbList[lbIndex], img = imgOf(el);
+  lbImg.src = img.currentSrc || img.src;
+  lbImg.alt = img.alt;
+  const cap = el.tagName === "IMG" ? null : el.querySelector("figcaption");
+  $("#lbTitle").textContent = cap ? cap.textContent.replace(/^(Kerk|Dorpskern|Voetbal|Spoor|Landbouw|Polder)/, "$1 · ") : img.alt;
+}
+function openPhoto(fig) {
+  // alleen zichtbare foto's uit dezelfde groep, zodat je kunt doorbladeren
+  const group = fig.closest("#gemGrid, .agri-row, .float-gallery, .collage");
+  lbList = [...group.querySelectorAll(group.classList.contains("collage") ? "img" : "figure")]
+    .filter((f) => imgOf(f) && !f.classList.contains("hide"));
+  if (!lbList.includes(fig)) lbList = [fig];
+  lbVideo.pause(); lbVideo.removeAttribute("src");
+  lb.classList.add("open", "photo");
+  lb.classList.toggle("multi", lbList.length > 1);
+  lb.setAttribute("aria-hidden", "false");
+  showPhoto(lbList.indexOf(fig));
+}
+zoomFigures().forEach((fig) => {
+  fig.classList.add("zoomable");
+  fig.setAttribute("tabindex", "0");
+  fig.setAttribute("role", "button");
+  fig.addEventListener("click", () => openPhoto(fig));
+  fig.addEventListener("keydown", (e) => { if (e.key === "Enter") openPhoto(fig); });
+});
+$(".lb-prev").addEventListener("click", (e) => { e.stopPropagation(); showPhoto(lbIndex - 1); });
+$(".lb-next").addEventListener("click", (e) => { e.stopPropagation(); showPhoto(lbIndex + 1); });
+document.addEventListener("keydown", (e) => {
+  if (!lb.classList.contains("photo") || !lb.classList.contains("open")) return;
+  if (e.key === "ArrowRight") showPhoto(lbIndex + 1);
+  if (e.key === "ArrowLeft") showPhoto(lbIndex - 1);
+});
+// swipen op telefoon
+let tx = null;
+lb.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", (e) => {
+  if (tx === null || !lb.classList.contains("photo")) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) showPhoto(lbIndex + (dx < 0 ? 1 : -1));
+  tx = null;
+});
 
 /* =========================================================
    LANDSCAN SCÈNE (scroll-gestuurd)
