@@ -420,7 +420,6 @@ form.addEventListener("submit", async (e) => {
   }
 
   const data = new FormData(form);
-  const diensten = data.getAll("dienst").join(", ") || "—";
   const btn = $("button[type=submit] span", form);
 
   if (CONFIG.formEndpoint) {
@@ -439,10 +438,12 @@ form.addEventListener("submit", async (e) => {
     btn.textContent = "Verstuur bericht";
   } else {
     const body =
-      `Naam: ${data.get("naam")}\nBedrijf: ${data.get("bedrijf") || "—"}\nE-mail: ${data.get("email")}\n` +
-      `Telefoon: ${data.get("telefoon") || "—"}\nDiensten: ${diensten}\nLocatie: ${data.get("locatie") || "—"}\n` +
-      `Datum: ${data.get("datum") || "—"}\n\n${data.get("bericht")}`;
-    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Bericht via overvlucht.nl — " + data.get("naam"))}&body=${encodeURIComponent(body)}`;
+      `Naam: ${data.get("naam")}
+E-mail: ${data.get("email")}
+Telefoon: ${data.get("telefoon") || "—"}
+
+${data.get("bericht")}`;
+    window.location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent((data.get("onderwerp") || "Bericht via overvlucht.nl") + " — " + data.get("naam"))}&body=${encodeURIComponent(body)}`;
     msg.classList.add("ok");
     msg.textContent = "Je mailprogramma wordt geopend om je bericht te versturen.";
   }

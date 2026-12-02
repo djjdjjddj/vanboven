@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
 
@@ -553,28 +553,14 @@
 
       <form class="contact-form reveal" id="contactForm" novalidate>
         <div class="row">
-          <label class="field"><span>Naam *</span><input type="text" name="naam" required placeholder="Je volledige naam" /></label>
-          <label class="field"><span>Bedrijf / school</span><input type="text" name="bedrijf" placeholder="Optioneel" /></label>
+          <label class="field"><span>Naam *</span><input type="text" name="naam" required placeholder="Je naam" autocomplete="name" /></label>
+          <label class="field"><span>E-mail *</span><input type="email" name="email" required placeholder="naam@voorbeeld.nl" autocomplete="email" /></label>
         </div>
         <div class="row">
-          <label class="field"><span>E-mail *</span><input type="email" name="email" required placeholder="naam@voorbeeld.nl" /></label>
-          <label class="field"><span>Telefoon</span><input type="tel" name="telefoon" placeholder="06 ..." /></label>
+          <label class="field"><span>Telefoon</span><input type="tel" name="telefoon" placeholder="Optioneel" autocomplete="tel" /></label>
+          <label class="field"><span>Onderwerp</span><input type="text" name="onderwerp" placeholder="Waar gaat het over?" /></label>
         </div>
-        <div class="field">
-          <span>Waar gaat het over?</span>
-          <div class="chips">
-            <label><input type="checkbox" name="dienst" value="Promotievideo" /><i>Promotievideo</i></label>
-            <label><input type="checkbox" name="dienst" value="Luchtfotografie" /><i>Luchtfotografie</i></label>
-            <label><input type="checkbox" name="dienst" value="Bedrijfsopnames" /><i>Bedrijfsopnames</i></label>
-            <label><input type="checkbox" name="dienst" value="Landscanning" /><i>Landscanning</i></label>
-            <label><input type="checkbox" name="dienst" value="FPV" /><i>FPV</i></label>
-          </div>
-        </div>
-        <div class="row">
-          <label class="field"><span>Locatie</span><input type="text" name="locatie" placeholder="Plaats of adres" /></label>
-          <label class="field"><span>Gewenste datum</span><input type="date" name="datum" /></label>
-        </div>
-        <label class="field"><span>Bericht *</span><textarea name="bericht" rows="5" required placeholder="Vertel kort waar je bericht over gaat"></textarea></label>
+        <label class="field"><span>Bericht *</span><textarea name="bericht" rows="6" required placeholder="Typ hier je bericht"></textarea></label>
         <button type="submit" class="btn btn-dark btn-full"><span>Verstuur bericht</span> <svg><use href="#arrow"/></svg></button>
         <p class="form-msg" id="formMsg" role="status"></p>
       </form>
@@ -608,6 +594,6 @@
 
   <a href="#contact" class="float-btn" aria-label="Contact opnemen"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></a>
 
-  <script src="script.js?v=16"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>
